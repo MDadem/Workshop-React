@@ -40,3 +40,99 @@
 .read-the-docs {
   color: #888;
 }
+
+/* App layout and component cards */
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.app-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.component-card {
+  background: #fff;
+  border: 1px solid #ececec;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(13, 38, 59, 0.06);
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .app-header h1 { font-size: 1rem; }
+  .component-card { padding: 0.75rem; }
+}
+
+/* Dark mode: adapt to browser preference */
+@media (prefers-color-scheme: dark) {
+  :root, body, #root {
+    background: #0b1220;
+    color: #e6eef8;
+  }
+
+  .app-container {
+    background: transparent;
+  }
+
+  .app-header h1 {
+    color: #e6eef8;
+  }
+
+  .read-the-docs {
+    color: #99a4b3;
+  }
+
+  .component-card {
+    background: #0f1724;
+    border: 1px solid #22303f;
+    box-shadow: 0 6px 24px rgba(2,6,12,0.7);
+  }
+
+  .logo.react:hover {
+    filter: drop-shadow(0 0 2em #61dafb55);
+  }
+
+  input, textarea, select, button {
+    color: #e6eef8;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  input::placeholder {
+    color: #8892a6;
+  }
+
+  .component-card button {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #e6eef8;
+  }
+
+  /* Slightly dim the page logo so it doesn't glare on dark backgrounds */
+  .logo { filter: brightness(0.95); }
+}
